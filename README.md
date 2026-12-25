@@ -1,3 +1,7 @@
+[![make.fun · boost-x-daily-20261224-2000](https://make.fun/badge/boost-x-daily-20261224-2000.svg)](https://make.fun/bounty/boost-x-daily-20261224-2000?utm_source=github&utm_medium=readme&utm_campaign=boost-x-daily-20261224-2000)
+[![rank](https://make.fun/badge/boost-x-daily-20261224-2000/necrogarde/makefun-boost-x-20261224/rank.svg)](https://make.fun/bounty/boost-x-daily-20261224-2000/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=boost-x-daily-20261224-2000)
+[![reward](https://make.fun/badge/boost-x-daily-20261224-2000/necrogarde/makefun-boost-x-20261224/reward.svg)](https://make.fun/bounty/boost-x-daily-20261224-2000?utm_source=github&utm_medium=readme&utm_campaign=boost-x-daily-20261224-2000)
+
 # make.fun Boost X daily — 2026-12-24 entry
 
 This repository holds one entry for make.fun's Boost X daily bounty of 24 December 2026
