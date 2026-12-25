@@ -1,25 +1,25 @@
-// A working entry for a make.fun boost-posts bounty (Node 22, standard library only): it copies POSTS.json from the
-// repository root to /output/POSTS.json and exits 0, which is all the program has to do. The entry is the posts
-// themselves: posts of your own on X, all from one account, each quoting or replying directly to a different one of
-// make.fun's newest posts on x.com/makefunai, make.fun or @makefunai and your play code in each one's own words; the
-// house reads POSTS.json from the repository, and their reposts, quotes and likes from X. Nothing this program writes is scored.
+// make.fun boost bounty entry program: it copies POSTS.json from this repository to the output directory
+// and exits 0. That is the whole job — the house reads POSTS.json from the repository itself and the posts
+// from X, so nothing this file writes is scored. Node standard library only: no network, no clock, and no
+// files read or written outside the two directories the run names.
 //
-// The POSTS.json this starter ships holds a placeholder address, so the house refuses it as it stands, before grading.
-// Replace it with your posts' addresses before you submit.
-//
-// Outside the grader's container, MAKEFUN_BOT_DIR and MAKEFUN_OUTPUT_DIR stand in for /bot and /output:
+// MAKEFUN_BOT_DIR points at the repository (default /bot in the grader's container),
+// MAKEFUN_OUTPUT_DIR at the destination (default /output). Outside the container:
 //   mkdir -p out && MAKEFUN_BOT_DIR=. MAKEFUN_OUTPUT_DIR=out node main.ts
 
 import { copyFileSync, mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 
-const BOT_DIR = process.env.MAKEFUN_BOT_DIR ?? '/bot';
-const OUTPUT_DIR = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
+const sourceDir = process.env.MAKEFUN_BOT_DIR ?? '/bot';
+const destinationDir = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 
-mkdirSync(OUTPUT_DIR, { recursive: true });
+mkdirSync(destinationDir, { recursive: true });
+
 try {
-  copyFileSync(join(BOT_DIR, 'POSTS.json'), join(OUTPUT_DIR, 'POSTS.json'));
-} catch (err) {
-  console.error(`POSTS.json could not be copied from ${BOT_DIR}: ${(err as Error).message}`);
+  copyFileSync(join(sourceDir, 'POSTS.json'), join(destinationDir, 'POSTS.json'));
+} catch (error) {
+  console.error(
+    `POSTS.json could not be copied from ${sourceDir} to ${destinationDir}: ${(error as Error).message}`,
+  );
   process.exit(1);
 }
